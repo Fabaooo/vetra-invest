@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 80" role="img" aria-label="Vetra Invest">
+<rect x="4" y="8" width="64" height="64" rx="16" fill="#0f1b2d"/>
+<path d="M18 26 L33 55 L41 41 L46 48 L55 27" fill="none" stroke="#2dd4bf" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="55" cy="25" r="4.8" fill="#2dd4bf"/>
+<text x="84" y="56" font-family="'Space Grotesk', Inter, system-ui, sans-serif" font-size="44" letter-spacing="-1.2"><tspan font-weight="700" fill="#0f1b2d">Vetra</tspan><tspan font-weight="500" fill="#0f766e"> Invest</tspan></text>
+</svg>
