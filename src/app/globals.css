@@ -42,3 +42,149 @@ body {
     stroke: CanvasText;
   }
 }
+
+/* ---------- Linguagem visual "tech" (página inicial e áreas de destaque) ---------- */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Texto com gradiente da marca */
+.text-gradient {
+  background: linear-gradient(100deg, #e6edf6 10%, var(--color-brand) 55%, #7dd3fc 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Grade sutil de fundo, que se dissolve nas bordas */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(34 52 77 / 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(34 52 77 / 0.45) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 30%, transparent 75%);
+}
+
+/* Brilho difuso (usar em elementos decorativos com aria-hidden).
+   Feito com máscara radial em vez de filter: blur(), que é caro de redesenhar ao rolar. */
+.glow {
+  position: absolute;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgb(0 0 0 / 0.45) 45%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 0%, rgb(0 0 0 / 0.45) 45%, transparent 100%);
+}
+
+/* Card "vidro". Sem backdrop-filter: o desfoque do fundo era o principal custo ao rolar,
+   e com o fundo quase opaco a diferença visual é mínima. */
+.glass {
+  background: linear-gradient(180deg, rgb(21 36 58 / 0.92), rgb(15 27 45 / 0.94));
+  border: 1px solid rgb(45 212 191 / 0.16);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.02) inset,
+    0 30px 80px -30px rgb(0 0 0 / 0.7);
+}
+
+.card-hover {
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgb(45 212 191 / 0.45);
+  box-shadow: 0 24px 60px -30px rgb(45 212 191 / 0.35);
+}
+
+/* Entrada ao rolar a página (ativada pelo componente <Reveal>) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Seções longe da tela não são desenhadas até chegarem perto (rolagem mais leve). */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 800px;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.animate-float {
+  animation: float 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes wipe {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.animate-wipe {
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: wipe 1.6s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+  will-change: transform;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* FAQ: seta que gira ao abrir */
+details[open] > summary .faq-icon {
+  transform: rotate(45deg);
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-float,
+  .animate-marquee {
+    animation: none;
+  }
+  .animate-wipe {
+    animation: none;
+  }
+  .card-hover:hover {
+    transform: none;
+  }
+}
